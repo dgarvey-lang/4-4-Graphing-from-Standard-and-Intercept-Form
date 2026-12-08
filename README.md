@@ -1,6 +1,6 @@
 # 4-4 Notes Graphing from Standard Form and Intercept Form
 
-An interactive, step-by-step lesson: write a quadratic in vertex form once you have the vertex and a, graph it with the pattern (over 1 up 1, over 2 up 4, over 3 up 9), then do the same starting from intercept form y = a(x − p)(x − q).
+An interactive, step-by-step lesson: write a quadratic in vertex form once you have the vertex and a, graph it with the pattern (over 1 up 1, over 2 up 4, over 3 up 9), then do the same starting from intercept form y = a(x − p)(x − q): graph the x-intercepts, average them to get the x of the vertex, and plug x into intercept form to get y.
 
 **Student link:** https://dgarvey-lang.github.io/4-4-Graphing-from-Standard-and-Intercept-Form/
 
@@ -14,13 +14,12 @@ Steps:
 3. Graphing from vertex form (the pattern × a)
 4. Practice: standard form → vertex form → graph (3 problems, tap to plot)
 5. What is intercept form? (x-intercepts p and q)
-6. Review: multiplying binomials (double distribute and the box)
-7. Your turn: multiply (2 examples)
-8. What if there is an a? (multiply, then distribute a)
-9. Intercept form to vertex form (worked example)
-10. Practice: intercept form → vertex form → graph (2 problems)
-11. All on your own: y = −2(x + 3)(x + 7)
-12. Notes checklist
+6. The vertex is in the middle: x = (p + q) ÷ 2
+7. Your turn: find the x of the vertex (2 examples)
+8. Intercept form to vertex form: graph the x-intercepts, average them for x, plug x into intercept form for y (worked example)
+9. Practice: intercept form → vertex form → graph (2 problems)
+10. All on your own: y = −2(x + 3)(x + 7)
+11. Notes checklist
 
 ## Student notes sheet
 
