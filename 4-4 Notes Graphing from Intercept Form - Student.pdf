@@ -9,8 +9,8 @@ endobj
 2 0 obj
 <<
 /Type /Pages
-/Count 4
-/Kids [ 4 0 R 9 0 R 12 0 R 14 0 R ]
+/Count 3
+/Kids [ 4 0 R 8 0 R 12 0 R ]
 >>
 endobj
 3 0 obj
@@ -26,8 +26,7 @@ endobj
 /Resources <<
 /Font <<
 /F1 6 0 R
-/F1-0 7 0 R
-/F2 8 0 R
+/F2 7 0 R
 >>
 /ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
 >>
@@ -41,10 +40,9 @@ endobj
 endobj
 5 0 obj
 <<
-/Length 11692
+/Length 13391
 >>
 stream
-q
 q
 1 0 0 1 0 0 cm
 BT
@@ -97,68 +95,55 @@ BT
 ET
 0.121569 0.435294 0.819608 rg
 BT
-1 0 0 1 54 642 Tm
-(Part 1\072 Vertex form) Tj
-T*
+/F2 10.5 Tf
+12.6 TL
 ET
+0.113725 0.164706 0.2 rg
+0.113725 0.164706 0.2 RG
+0.7 w
+n
+BT
+/F2 10.5 Tf
+12.6 TL
+ET
+0.113725 0.164706 0.2 rg
+0.113725 0.164706 0.2 RG
+0.7 w
+n
+BT
+/F2 10.5 Tf
+12.6 TL
+ET
+0.113725 0.164706 0.2 rg
+0.113725 0.164706 0.2 RG
+0.7 w
+n
 BT
 /F2 10.5 Tf
 12.6 TL
 ET
 0.113725 0.164706 0.2 rg
 BT
-1 0 0 1 54 620 Tm
-(Vertex form\072   y \075 ) Tj
-T*
-ET
-0.113725 0.164706 0.2 RG
-0.7 w
-n
-142.41 617.5 m
-168.41 617.5 l
-S
-BT
-/F2 10.5 Tf
+/F1 10.5 Tf
 12.6 TL
 ET
 0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 170.41 620 Tm
-(\050x \055 ) Tj
-T*
-ET
 0.113725 0.164706 0.2 RG
 0.7 w
 n
-189.079 617.5 m
-211.079 617.5 l
-S
 BT
-/F2 10.5 Tf
+/F1 10.5 Tf
 12.6 TL
 ET
 0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 213.079 620 Tm
-(\051\262 \053 ) Tj
-T*
-ET
 0.113725 0.164706 0.2 RG
 0.7 w
 n
-232.042 617.5 m
-254.042 617.5 l
-S
 BT
-/F2 10.5 Tf
+/F1 10.5 Tf
 12.6 TL
 ET
 0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 256.042 620 Tm
-(        vertex \050 h \054 k \051) Tj
-T*
-ET
 BT
 /F1 10.5 Tf
 12.6 TL
@@ -185,143 +170,51 @@ BT
 12.6 TL
 ET
 0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 54 580 Tm
-<7f2020682069732074686520> Tj
-T*
-ET
 0.113725 0.164706 0.2 RG
 0.7 w
 n
-100.284 577.5 m
-124.284 577.5 l
-S
 BT
 /F1 10.5 Tf
 12.6 TL
 ET
 0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 126.284 580 Tm
-( of the vertex\056      k is the ) Tj
-T*
-ET
 0.113725 0.164706 0.2 RG
 0.7 w
 n
-243.6005 577.5 m
-267.6005 577.5 l
-S
 BT
 /F1 10.5 Tf
 12.6 TL
 ET
 0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 269.6005 580 Tm
-( of the vertex\056) Tj
-T*
-ET
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 54 562 Tm
-<7f2020682073686f777320757020776974682074686520> Tj
-T*
-ET
 0.113725 0.164706 0.2 RG
 0.7 w
 n
-158.643 559.5 m
-218.643 559.5 l
-S
 BT
 /F1 10.5 Tf
 12.6 TL
 ET
 0.113725 0.164706 0.2 rg
 BT
-1 0 0 1 220.643 562 Tm
-( sign\072   x \075 3 gives \050x ) Tj
-T*
+/F1 10.5 Tf
+12.6 TL
 ET
+0.113725 0.164706 0.2 rg
 0.113725 0.164706 0.2 RG
 0.7 w
 n
-319.5635 559.5 m
-341.5635 559.5 l
-S
 BT
 /F1 10.5 Tf
 12.6 TL
 ET
 0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 343.5635 562 Tm
-( 3\051      x \075 \0552 gives \050x ) Tj
-T*
-ET
 0.113725 0.164706 0.2 RG
 0.7 w
 n
-441.896 559.5 m
-463.896 559.5 l
-S
 BT
 /F1 10.5 Tf
 12.6 TL
 ET
 0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 465.896 562 Tm
-( 2\051) Tj
-T*
-ET
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 54 544 Tm
-<7f20206b20> Tj
-T*
-ET
-0.113725 0.164706 0.2 RG
-0.7 w
-n
-71.682 541.5 m
-115.682 541.5 l
-S
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 117.682 544 Tm
-( its sign\072   y \075 \0554 gives  ) Tj
-T*
-ET
-0.113725 0.164706 0.2 RG
-0.7 w
-n
-224.7715 541.5 m
-246.7715 541.5 l
-S
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 248.7715 544 Tm
-( 4  at the end\056) Tj
-T*
-ET
 BT
 /F2 10.5 Tf
 12.6 TL
@@ -370,42 +263,21 @@ BT
 ET
 0.113725 0.164706 0.2 rg
 BT
-1 0 0 1 54 516 Tm
-(Check) Tj
-T*
+/F1 10.5 Tf
+12.6 TL
 ET
+0.113725 0.164706 0.2 rg
+0.113725 0.164706 0.2 RG
+0.7 w
+n
 BT
 /F1 10.5 Tf
 12.6 TL
 ET
 0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 68 498 Tm
-(Vertex \050\0555\054 2\051\054 a \075 1\072     y \075 ) Tj
-T*
-ET
 0.113725 0.164706 0.2 RG
 0.7 w
 n
-193.4855 495.5 m
-323.4855 495.5 l
-S
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 68 480 Tm
-(Vertex \0502\054 \0557\051\054 a \075 3\072     y \075 ) Tj
-T*
-ET
-0.113725 0.164706 0.2 RG
-0.7 w
-n
-193.4855 477.5 m
-323.4855 477.5 l
-S
 BT
 /F2 10.5 Tf
 12.6 TL
@@ -509,7 +381,7 @@ n
 
 Q
 q
-1 0.0 0.0 1 0.0 -299 cm
+1 0.0 0.0 1 0.0 -104 cm
 0.0 0.0 612 792 re
 W
 n
@@ -525,749 +397,7 @@ ET
 0.121569 0.435294 0.819608 rg
 BT
 1 0 0 1 54 736 Tm
-(Part 2\072 Graphing from vertex form) Tj
-T*
-ET
-0.85098 0.886275 0.909804 RG
-0.4 w
-n
-388 546 m
-388 716 l
-S
-n
-388 546 m
-558 546 l
-S
-n
-396.5 546 m
-396.5 716 l
-S
-n
-388 554.5 m
-558 554.5 l
-S
-n
-405 546 m
-405 716 l
-S
-n
-388 563 m
-558 563 l
-S
-n
-413.5 546 m
-413.5 716 l
-S
-n
-388 571.5 m
-558 571.5 l
-S
-n
-422 546 m
-422 716 l
-S
-n
-388 580 m
-558 580 l
-S
-n
-430.5 546 m
-430.5 716 l
-S
-n
-388 588.5 m
-558 588.5 l
-S
-n
-439 546 m
-439 716 l
-S
-n
-388 597 m
-558 597 l
-S
-n
-447.5 546 m
-447.5 716 l
-S
-n
-388 605.5 m
-558 605.5 l
-S
-n
-456 546 m
-456 716 l
-S
-n
-388 614 m
-558 614 l
-S
-n
-464.5 546 m
-464.5 716 l
-S
-n
-388 622.5 m
-558 622.5 l
-S
-n
-473 546 m
-473 716 l
-S
-n
-388 631 m
-558 631 l
-S
-n
-481.5 546 m
-481.5 716 l
-S
-n
-388 639.5 m
-558 639.5 l
-S
-n
-490 546 m
-490 716 l
-S
-n
-388 648 m
-558 648 l
-S
-n
-498.5 546 m
-498.5 716 l
-S
-n
-388 656.5 m
-558 656.5 l
-S
-n
-507 546 m
-507 716 l
-S
-n
-388 665 m
-558 665 l
-S
-n
-515.5 546 m
-515.5 716 l
-S
-n
-388 673.5 m
-558 673.5 l
-S
-n
-524 546 m
-524 716 l
-S
-n
-388 682 m
-558 682 l
-S
-n
-532.5 546 m
-532.5 716 l
-S
-n
-388 690.5 m
-558 690.5 l
-S
-n
-541 546 m
-541 716 l
-S
-n
-388 699 m
-558 699 l
-S
-n
-549.5 546 m
-549.5 716 l
-S
-n
-388 707.5 m
-558 707.5 l
-S
-n
-558 546 m
-558 716 l
-S
-n
-388 716 m
-558 716 l
-S
-0.490196 0.54902 0.588235 RG
-0.9 w
-n
-473 546 m
-473 716 l
-S
-n
-388 631 m
-558 631 l
-S
-BT
-/F1 5.5 Tf
-6.6 TL
-ET
-0.356863 0.419608 0.462745 rg
-BT
-1 0 0 1 402.5553 624.5 Tm
-(\0558) Tj
-T*
-ET
-BT
-1 0 0 1 466.1105 561 Tm
-(\0558) Tj
-T*
-ET
-BT
-1 0 0 1 419.5553 624.5 Tm
-(\0556) Tj
-T*
-ET
-BT
-1 0 0 1 466.1105 578 Tm
-(\0556) Tj
-T*
-ET
-BT
-1 0 0 1 436.5553 624.5 Tm
-(\0554) Tj
-T*
-ET
-BT
-1 0 0 1 466.1105 595 Tm
-(\0554) Tj
-T*
-ET
-BT
-1 0 0 1 453.5553 624.5 Tm
-(\0552) Tj
-T*
-ET
-BT
-1 0 0 1 466.1105 612 Tm
-(\0552) Tj
-T*
-ET
-BT
-1 0 0 1 488.471 624.5 Tm
-(2) Tj
-T*
-ET
-BT
-1 0 0 1 467.942 646 Tm
-(2) Tj
-T*
-ET
-BT
-1 0 0 1 505.471 624.5 Tm
-(4) Tj
-T*
-ET
-BT
-1 0 0 1 467.942 663 Tm
-(4) Tj
-T*
-ET
-BT
-1 0 0 1 522.471 624.5 Tm
-(6) Tj
-T*
-ET
-BT
-1 0 0 1 467.942 680 Tm
-(6) Tj
-T*
-ET
-BT
-1 0 0 1 539.471 624.5 Tm
-(8) Tj
-T*
-ET
-BT
-1 0 0 1 467.942 697 Tm
-(8) Tj
-T*
-ET
-BT
-/F1 7.5 Tf
-9 TL
-ET
-0.356863 0.419608 0.462745 rg
-BT
-1 0 0 1 388 534 Tm
-(Example\072 y \075 \050x \055 3\051\262 \055 4) Tj
-T*
-ET
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 54 714 Tm
-(1\056  Plot the ) Tj
-T*
-ET
-0.113725 0.164706 0.2 RG
-0.7 w
-n
-107.1195 711.5 m
-157.1195 711.5 l
-S
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 159.1195 714 Tm
-( \050h\054 k\051\056) Tj
-T*
-ET
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 54 696 Tm
-(2\056  Use the pattern\072) Tj
-T*
-ET
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 78 678 Tm
-(over 1\054  up ) Tj
-T*
-ET
-0.113725 0.164706 0.2 RG
-0.7 w
-n
-130.5315 675.5 m
-154.5315 675.5 l
-S
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 156.5315 678 Tm
-( \327 a) Tj
-T*
-ET
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 78 662 Tm
-(over 2\054  up ) Tj
-T*
-ET
-0.113725 0.164706 0.2 RG
-0.7 w
-n
-130.5315 659.5 m
-154.5315 659.5 l
-S
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 156.5315 662 Tm
-( \327 a) Tj
-T*
-ET
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 78 646 Tm
-(over 3\054  up ) Tj
-T*
-ET
-0.113725 0.164706 0.2 RG
-0.7 w
-n
-130.5315 643.5 m
-154.5315 643.5 l
-S
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 156.5315 646 Tm
-( \327 a) Tj
-T*
-ET
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 54 628 Tm
-(3\056  Go both ) Tj
-T*
-ET
-0.113725 0.164706 0.2 RG
-0.7 w
-n
-108.873 625.5 m
-148.873 625.5 l
-S
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 150.873 628 Tm
-( \050left and right\051\056) Tj
-T*
-ET
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 54 610 Tm
-(4\056  If a is negative\054 go ) Tj
-T*
-ET
-0.113725 0.164706 0.2 RG
-0.7 w
-n
-156.732 607.5 m
-200.732 607.5 l
-S
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 202.732 610 Tm
-(\056) Tj
-T*
-ET
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 54 592 Tm
-(5\056  Connect with a smooth ) Tj
-T*
-ET
-0.113725 0.164706 0.2 RG
-0.7 w
-n
-178.3095 589.5 m
-202.3095 589.5 l
-S
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 204.3095 592 Tm
-( shape\056) Tj
-T*
-ET
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 54 566 Tm
-(y \075 2\050x \055 1\051\262 \055 5\072   over 1\054 up ) Tj
-T*
-ET
-0.113725 0.164706 0.2 RG
-0.7 w
-n
-184.431 563.5 m
-210.431 563.5 l
-S
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 212.431 566 Tm
-(    over 2\054 up ) Tj
-T*
-ET
-0.113725 0.164706 0.2 RG
-0.7 w
-n
-273.7195 563.5 m
-299.7195 563.5 l
-S
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 54 548 Tm
-(y \075 \055\050x \053 4\051\262 \053 6\072   over 1\054 ) Tj
-T*
-ET
-0.113725 0.164706 0.2 RG
-0.7 w
-n
-172.7655 545.5 m
-212.7655 545.5 l
-S
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 214.7655 548 Tm
-( 1) Tj
-T*
-ET
-BT
-/F2 13.5 Tf
-16.2 TL
-ET
-0.121569 0.435294 0.819608 rg
-BT
-/F2 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-0.85098 0.886275 0.909804 RG
-0.4 w
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-n
-0.490196 0.54902 0.588235 RG
-0.9 w
-n
-n
-BT
-/F1 5.5 Tf
-6.6 TL
-ET
-0.356863 0.419608 0.462745 rg
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-0.113725 0.164706 0.2 RG
-0.7 w
-n
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-0.113725 0.164706 0.2 RG
-0.8 w
-n
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-0.113725 0.164706 0.2 RG
-0.7 w
-n
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-0.113725 0.164706 0.2 RG
-0.7 w
-n
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-0.113725 0.164706 0.2 RG
-0.7 w
-n
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-0.113725 0.164706 0.2 RG
-0.7 w
-n
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-0.113725 0.164706 0.2 RG
-0.7 w
-n
-Q
-
-Q
-q
-0.0 0.0 612 792 re
-W
-n
-1 0 0 1 0 0 cm
-BT
-/F1-0 12 Tf
-14.4 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-/F1-0 10.5 Tf
-12.6 TL
-ET
-BT
-1 0 0 1 54 598 Tm
-<7f20206120676f657320696e2066726f6e74206f662074686520706172656e7468657365732e204974206973207468652073616d65206120617320696e20696e7465726365707420666f726d2e> Tj
-T*
-ET
-Q
-
-endstream
-endobj
-6 0 obj
-<<
-/BaseFont /Helvetica
-/Encoding /WinAnsiEncoding
-/Name /F1
-/Subtype /Type1
-/Type /Font
->>
-endobj
-7 0 obj
-<<
-/BaseFont /Helvetica
-/Encoding /WinAnsiEncoding
-/Name /F1
-/Subtype /Type1
-/Type /Font
->>
-endobj
-8 0 obj
-<<
-/BaseFont /Helvetica-Bold
-/Encoding /WinAnsiEncoding
-/Name /F2
-/Subtype /Type1
-/Type /Font
->>
-endobj
-9 0 obj
-<<
-/Contents 10 0 R
-/MediaBox [ 0 0 612 792 ]
-/Resources <<
-/Font 11 0 R
-/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->>
-/Rotate 0
-/Trans <<
->>
-/Type /Page
-/Parent 2 0 R
->>
-endobj
-10 0 obj
-<<
-/Length 9820
->>
-stream
-1 0 0 1 0 0 cm
-BT
-/F1 12 Tf
-14.4 TL
-ET
-BT
-/F2 13.5 Tf
-16.2 TL
-ET
-0.121569 0.435294 0.819608 rg
-BT
-1 0 0 1 54 736 Tm
-(Part 3\072 What is intercept form\077) Tj
+(Part 1\072 What is intercept form\077) Tj
 T*
 ET
 BT
@@ -1545,7 +675,7 @@ ET
 0.121569 0.435294 0.819608 rg
 BT
 1 0 0 1 54 566 Tm
-(Part 4\072 The vertex is in the middle) Tj
+(Part 2\072 The vertex is in the middle) Tj
 T*
 ET
 0.85098 0.886275 0.909804 RG
@@ -1986,42 +1116,21 @@ BT
 ET
 0.113725 0.164706 0.2 rg
 BT
-1 0 0 1 54 408 Tm
-(Check) Tj
-T*
+/F1 10.5 Tf
+12.6 TL
 ET
+0.113725 0.164706 0.2 rg
+0.113725 0.164706 0.2 RG
+0.7 w
+n
 BT
 /F1 10.5 Tf
 12.6 TL
 ET
 0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 68 390 Tm
-(x\055intercepts \050\0552\054 0\051 and \0504\054 0\051\072   x \075 ) Tj
-T*
-ET
 0.113725 0.164706 0.2 RG
 0.7 w
 n
-229.9415 387.5 m
-329.9415 387.5 l
-S
-BT
-/F1 10.5 Tf
-12.6 TL
-ET
-0.113725 0.164706 0.2 rg
-BT
-1 0 0 1 68 372 Tm
-(x\055intercepts \050\0555\054 0\051 and \0501\054 0\051\072   x \075 ) Tj
-T*
-ET
-0.113725 0.164706 0.2 RG
-0.7 w
-n
-229.9415 369.5 m
-329.9415 369.5 l
-S
 BT
 /F2 10.5 Tf
 12.6 TL
@@ -2192,35 +1301,55 @@ n
 491.0835 301.5 m
 519.0835 301.5 l
 S
+Q
 
 endstream
 endobj
-11 0 obj
+6 0 obj
 <<
-/F1 6 0 R
-/F2 8 0 R
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
 >>
 endobj
-12 0 obj
+7 0 obj
 <<
-/Contents 13 0 R
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+8 0 obj
+<<
+/Contents 9 0 R
 /MediaBox [ 0 0 612 792 ]
 /Resources <<
-/Font 11 0 R
-/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+/Font <<
+/F1 6 0 R
+/F1-0 10 0 R
+/F2 7 0 R
+/F2-0 11 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
 >>
 /Rotate 0
 /Trans <<
 >>
 /Type /Page
+/Annots [ ]
 /Parent 2 0 R
 >>
 endobj
-13 0 obj
+9 0 obj
 <<
-/Length 10198
+/Length 10703
 >>
 stream
+q
 1 0 0 1 0 0 cm
 BT
 /F1 12 Tf
@@ -2233,7 +1362,7 @@ ET
 0.121569 0.435294 0.819608 rg
 BT
 1 0 0 1 54 736 Tm
-(Part 5\072 Intercept form to vertex form) Tj
+(Part 3\072 Intercept form to vertex form) Tj
 T*
 ET
 BT
@@ -2876,7 +2005,7 @@ ET
 0.121569 0.435294 0.819608 rg
 BT
 1 0 0 1 54 456 Tm
-(Part 6\072 Practice from intercept form) Tj
+(Part 4\072 Practice from intercept form) Tj
 T*
 ET
 BT
@@ -3319,28 +2448,98 @@ n
 258.241 321.5 l
 S
 
+Q
+q
+0.0 0.0 612 792 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+0.121569 0.435294 0.819608 RG
+1.2 w
+n
+73 272 m
+293 272 l
+295.764 272 298 274.236 298 277 c
+298 305 l
+298 307.764 295.764 310 293 310 c
+73 310 l
+70.236 310 68 307.764 68 305 c
+68 277 l
+68 274.236 70.236 272 73 272 c
+h
+S
+0.113725 0.164706 0.2 rg
+BT
+/F2-0 9.5 Tf
+11.4 TL
+ET
+BT
+1 0 0 1 76 297 Tm
+(The pattern) Tj
+T*
+ET
+BT
+/F1-0 9.5 Tf
+11.4 TL
+ET
+BT
+1 0 0 1 76 281 Tm
+(over 1\054 up 1      over 2\054 up 4      over 3\054 up 9) Tj
+T*
+ET
+Q
+
 endstream
 endobj
-14 0 obj
+10 0 obj
 <<
-/Contents 15 0 R
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+11 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+12 0 obj
+<<
+/Contents 13 0 R
 /MediaBox [ 0 0 612 792 ]
 /Resources <<
-/Font 11 0 R
-/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+/Font <<
+/F1 6 0 R
+/F1-0 14 0 R
+/F2 7 0 R
+/F2-0 15 0 R
+>>
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
 >>
 /Rotate 0
 /Trans <<
 >>
 /Type /Page
+/Annots [ ]
 /Parent 2 0 R
 >>
 endobj
-15 0 obj
+13 0 obj
 <<
-/Length 8046
+/Length 8983
 >>
 stream
+q
 1 0 0 1 0 0 cm
 BT
 /F1 12 Tf
@@ -4257,26 +3456,122 @@ n
 272.452 407.5 l
 S
 
+Q
+q
+0.0 0.0 612 792 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+0.121569 0.435294 0.819608 RG
+1.2 w
+n
+73 574 m
+293 574 l
+295.764 574 298 576.236 298 579 c
+298 607 l
+298 609.764 295.764 612 293 612 c
+73 612 l
+70.236 612 68 609.764 68 607 c
+68 579 l
+68 576.236 70.236 574 73 574 c
+h
+S
+0.113725 0.164706 0.2 rg
+BT
+/F2-0 9.5 Tf
+11.4 TL
+ET
+BT
+1 0 0 1 76 599 Tm
+(The pattern) Tj
+T*
+ET
+BT
+/F1-0 9.5 Tf
+11.4 TL
+ET
+BT
+1 0 0 1 76 583 Tm
+(over 1\054 up 1      over 2\054 up 4      over 3\054 up 9) Tj
+T*
+ET
+0.121569 0.435294 0.819608 RG
+1.2 w
+n
+73 358 m
+293 358 l
+295.764 358 298 360.236 298 363 c
+298 391 l
+298 393.764 295.764 396 293 396 c
+73 396 l
+70.236 396 68 393.764 68 391 c
+68 363 l
+68 360.236 70.236 358 73 358 c
+h
+S
+0.113725 0.164706 0.2 rg
+BT
+/F2-0 9.5 Tf
+11.4 TL
+ET
+BT
+1 0 0 1 76 383 Tm
+(The pattern) Tj
+T*
+ET
+BT
+/F1-0 9.5 Tf
+11.4 TL
+ET
+BT
+1 0 0 1 76 367 Tm
+(over 1\054 up 1      over 2\054 up 4      over 3\054 up 9) Tj
+T*
+ET
+Q
+
 endstream
+endobj
+14 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+15 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
 endobj
 xref
 0 16
 0000000000 65535 f 
 0000000015 00000 n 
 0000000118 00000 n 
-0000000197 00000 n 
-0000000246 00000 n 
-0000000479 00000 n 
-0000012224 00000 n 
-0000012331 00000 n 
-0000012438 00000 n 
-0000012550 00000 n 
-0000012741 00000 n 
-0000022614 00000 n 
-0000022656 00000 n 
-0000022848 00000 n 
-0000033100 00000 n 
-0000033292 00000 n 
+0000000190 00000 n 
+0000000239 00000 n 
+0000000460 00000 n 
+0000013904 00000 n 
+0000014011 00000 n 
+0000014123 00000 n 
+0000014370 00000 n 
+0000025126 00000 n 
+0000025234 00000 n 
+0000025347 00000 n 
+0000025596 00000 n 
+0000034632 00000 n 
+0000034740 00000 n 
 trailer
 <<
 /Size 16
@@ -4284,5 +3579,5 @@ trailer
 /Info 1 0 R
 >>
 startxref
-41391
+34853
 %%EOF

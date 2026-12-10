@@ -123,6 +123,14 @@ canvas.tap { cursor: crosshair; touch-action: manipulation; }
 html, body { overflow-x: clip; }
 .plotrow { display: flex; flex-direction: column; gap: 16px; align-items: center; }
 .plotrow.haspanel { width: min(1080px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); }
+.side { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 460px; }
+.patblock { background: var(--paper); border: 2px solid var(--accent); border-radius: 10px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
+.patblock h3 { font-family: var(--display); font-size: 20px; margin: 0; }
+.patblock .prow { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 18px; row-gap: 4px; font-family: var(--display); font-size: 20px; }
+.patblock .prow span:nth-child(odd) { color: var(--over); }
+.patblock .prow span:nth-child(even) { color: var(--up); }
+.chip.erase[aria-pressed="true"] { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+canvas.tap.erasing { cursor: not-allowed; }
 .mult { background: var(--accent-soft); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 460px; }
 .mult h3 { font-family: var(--display); font-size: 20px; margin: 0; }
 .mult .pat { font-size: 16px; }
@@ -131,7 +139,7 @@ html, body { overflow-x: clip; }
 @media (min-width: 900px) {
   .plotrow.haspanel { flex-direction: row; align-items: flex-start; justify-content: center; }
   .plotrow.haspanel .plotbox { flex: 0 1 auto; width: 100%; margin: 0; }
-  .mult { flex: 0 0 340px; }
+  .side { flex: 0 0 340px; }
 }
 .ploteq { font-family: var(--display); font-weight: 700; font-size: clamp(22px, 5vw, 30px); text-align: center; padding: 4px 0 8px; }
 .plothint { font-size: 15px; color: var(--muted); text-align: center; padding-bottom: 6px; }
@@ -416,22 +424,41 @@ function vfChoice(el, title, a, h, k, onRight) {
       : "Check the sign on k. k keeps the same sign as the y of the vertex.");
 }
 
+// Erase button: while it is on, tapping a point removes it (tapping an empty spot does nothing)
+function eraseBtn(q, cv) {
+  const b = q.querySelector(".erase"); let on = false;
+  const set = v => { on = v; b.setAttribute("aria-pressed", v); b.textContent = v ? "Erasing: tap a point" : "Erase"; cv.classList.toggle("erasing", v); };
+  b.onclick = () => set(!on); set(false);
+  return { get on() { return on; }, off: () => set(false) };
+}
+function patternBlock(a) {
+  const note = a === 1 ? "From the vertex, go both ways (left and right)."
+    : a === -1 ? "a = −1 is negative, so go DOWN instead of up. Go both ways."
+    : `Multiply the up numbers by a = ${M(a)}${a < 0 ? " (negative, so go DOWN)" : ""}. Go both ways.`;
+  return `<div class="patblock">
+    <h3>The pattern</h3>
+    <div class="prow"><span>over 1</span><span>up 1</span><span>over 2</span><span>up 4</span><span>over 3</span><span>up 9</span></div>
+    <p class="small muted">${note}</p>
+  </div>`;
+}
+
 // ---------- tap-to-plot graph (from 4-2) ----------
 function plot(el, num, a, h, k, extraPts = []) {
   const need = ptsFor(a, h, k, 2);
   const q = document.createElement("div"); q.className = "q";
   q.innerHTML = `<h2>${num}. Graph it! Tap the grid to plot points.</h2>
-    <p class="small">Plot the vertex, then use the pattern to plot <b>2 points on each side</b> (over 1 and over 2). Tap a point again to remove it.</p>
-    <div class="plotrow${Math.abs(a) !== 1 ? " haspanel" : ""}">
+    <p class="small">Plot the vertex, then use the pattern to plot <b>2 points on each side</b> (over 1 and over 2). Made a mistake? Tap <b>Erase</b>, then tap the point.</p>
+    <div class="plotrow haspanel">
       <div class="graph plotbox"><div class="ploteq">${vfHTML(a, h, k)}</div><canvas class="tap"></canvas></div>
-      ${Math.abs(a) !== 1 ? multPanel(a) : ""}
+      <div class="side">${patternBlock(a)}${Math.abs(a) !== 1 ? multPanel(a) : ""}</div>
     </div>
     <p class="small muted plist">Your points: none yet</p>
-    <div class="chips"><button class="btn sm pchk">Check my graph</button><button class="chip pclr">Clear</button></div>
+    <div class="chips"><button class="btn sm pchk">Check my graph</button><button class="chip erase" aria-pressed="false">Erase</button><button class="chip pclr">Clear all</button></div>
     <div class="fb pfb" aria-live="polite"></div>`;
   el.appendChild(q);
   const cv = q.querySelector("canvas"), fb = q.querySelector(".pfb"), list = q.querySelector(".plist");
   let pts = [], solved = false, marks = new Set();
+  const er = eraseBtn(q, cv);
   const key = p => p.x + "," + p.y;
   const render = () => {
     const shown = pts.map(p => ({ ...p, kind: marks.has(key(p)) ? "wrong" : "user" }));
@@ -444,7 +471,7 @@ function plot(el, num, a, h, k, extraPts = []) {
     const x = Math.round((e.clientX - r.left) / r.width * 20 - 10);
     const y = Math.round(10 - (e.clientY - r.top) / r.height * 20);
     const i = pts.findIndex(p => p.x === x && p.y === y);
-    if (i >= 0) pts.splice(i, 1); else pts.push({ x, y });
+    if (i >= 0) pts.splice(i, 1); else if (!er.on) pts.push({ x, y });
     marks.clear(); render();
   });
   q.querySelector(".pclr").onclick = () => { if (solved) return; pts = []; marks.clear(); fb.textContent = ""; render(); };
@@ -455,7 +482,7 @@ function plot(el, num, a, h, k, extraPts = []) {
     const missing = need.filter(n => !pts.some(p => p.x === n.x && p.y === n.y));
     marks = new Set(wrong.map(key));
     if (!wrong.length && !missing.length) {
-      solved = true; fb.className = "fb pfb right";
+      solved = true; er.off(); fb.className = "fb pfb right";
       fb.textContent = "Great graph! All your points are on the parabola." + (extraPts.length ? " The purple dots are the x-intercepts from intercept form. Your graph goes right through them!" : " Notice the smooth U shape.");
     } else {
       fb.className = "fb pfb wrong";
@@ -498,58 +525,7 @@ function wireMult(q, a) {
   };
 }
 
-// ================= PART 1: VERTEX FORM REVIEW =================
-function stepVFReview(el) {
-  el.innerHTML = `<h1 class="big">Review: vertex form</h1>
-    <p>Our goal is to take an equation in <b>intercept form</b>, find its vertex, and write it in <b>vertex form</b> so we can graph it. First, a quick review of vertex form:</p>
-    <div class="eq">y = <span class="ca">a</span>(x − h)² + k</div>
-    <div class="rule">
-      <div><b><span class="ca">a</span></b><span>goes in front of the parentheses. It is the <b>same a</b> as in intercept form.</span></div>
-      <div><b>h</b><span>the x of the vertex</span></div>
-      <div><b>k</b><span>the y of the vertex</span></div>
-      <div><b>Sign on h</b><span>it shows up with the <b>opposite</b> sign: x = 3 → (x − 3), x = −2 → (x + 2)</span></div>
-      <div><b>Sign on k</b><span>k keeps its sign: y = −4 → − 4 at the end</span></div>
-    </div>
-    <div class="work"><span class="tag">Example</span>
-      <div><span class="ca">a = 1</span> &nbsp; vertex (3, −4)</div>
-      <div class="ans">y = (x − 3)² − 4</div>
-    </div>`;
-  graphBox(el, { curves: [{ a: 1, h: 3, k: -4 }], points: [{ x: 3, y: -4, kind: "vertex", label: "(3, −4)", below: true }] },
-    `<span>y = (x − 3)² − 4</span>`);
-  question(el, "The vertex is (−5, 2) and a = 1. What is the vertex form?", ["y = (x − 5)² + 2", "y = (x + 5)² + 2", "y = (x + 5)² − 2"], "y = (x + 5)² + 2",
-    "x = −5 shows up as (x + 5), and k = 2 stays + 2.",
-    () => question(el, "The vertex is (2, −7) and a = 3. What is the vertex form?", ["y = (x − 2)² − 7", "y = 3(x + 2)² − 7", "y = 3(x − 2)² − 7"], "y = 3(x − 2)² − 7",
-      "a = 3 goes in front, x = 2 shows up as (x − 2), and k = −7 stays − 7.", null,
-      o => o.startsWith("y = (") ? "Don't forget a. It goes in front of the parentheses." : "Check the sign inside the parentheses. x = 2 means (x − 2)."),
-    "Check the signs. h shows up with the opposite sign, and k keeps its sign.");
-}
-
-function stepGraphVF(el) {
-  el.innerHTML = `<h1>Graphing from vertex form</h1>
-    <p>Remember from 4-2: once it is in vertex form, plot the vertex and use the pattern.</p>
-    <div class="eq">y = <span class="ca">a</span>(x − h)² + k</div>
-    <div class="rule steps">
-      <div><b>1. Plot the vertex</b><span>(h, k)</span></div>
-      <div><b>2. Use the pattern</b><span>over 1, up 1 × a<br>over 2, up 4 × a<br>over 3, up 9 × a</span></div>
-      <div><b>3. Go both ways</b><span>do the pattern to the left and to the right</span></div>
-      <div><b>4. If a is negative</b><span>go DOWN instead of up</span></div>
-      <div><b>5. Connect the points</b><span>make a smooth "U" shape, not a "V"</span></div>
-    </div>
-    <div class="work"><span class="tag">Example</span>
-      <div>y = (x − 3)² − 4</div>
-      <span class="lbl">Vertex (3, −4). a = 1, so the pattern is over 1 up 1, over 2 up 4, over 3 up 9.</span>
-    </div>`;
-  graphBox(el, { curves: [{ a: 1, h: 3, k: -4 }], pattern: { a: 1, h: 3, k: -4, n: 3 }, points: ptsFor(1, 3, -4, 3) },
-    `<span class="ov">over</span><span class="upk">up</span>`);
-  question(el, "For y = 2(x − 1)² − 5, from the vertex go over 1. How far up?", ["up 1", "up 2", "up 4"], "up 2", "1 × 2 = 2.",
-    () => question(el, "Now go over 2. How far up?", ["up 4", "up 6", "up 8"], "up 8", "4 × 2 = 8.",
-      () => question(el, "For y = −(x + 4)² + 6, from the vertex go over 1. Which way?", ["up 1", "down 1", "down 4"], "down 1", "a = −1 is negative, so go DOWN 1.",
-        null, "Not quite. a is −1. Is it negative? Then go down."),
-      "Not quite. The pattern number for over 2 is 4. Multiply it by a = 2."),
-    "Not quite. The pattern number for over 1 is 1. Multiply it by a = 2.");
-}
-
-// ================= PART 2: INTERCEPT FORM =================
+// ================= INTERCEPT FORM =================
 function stepIntWhat(el) {
   el.innerHTML = `<h1 class="big">What is intercept form?</h1>
     <p class="big">A quadratic is in <b>intercept form</b> when it looks like this:</p>
@@ -577,14 +553,15 @@ function stepIntWhat(el) {
 function tapInts(el, num, p, q, onRight) {
   const q0 = document.createElement("div"); q0.className = "q";
   q0.innerHTML = `<h2>${num}. Graph the x-intercepts. Tap the grid to plot them.</h2>
-    <p class="small">Read p and q from the parentheses. Remember the sign flips! Tap a point again to remove it.</p>
+    <p class="small">Read p and q from the parentheses. Remember the sign flips! Made a mistake? Tap <b>Erase</b>, then tap the point.</p>
     <div class="graph plotbox" style="max-width:420px"><canvas class="tap"></canvas></div>
     <p class="small muted ilist">Your points: none yet</p>
-    <div class="chips"><button class="btn sm ichk">Check</button><button class="chip iclr">Clear</button></div>
+    <div class="chips"><button class="btn sm ichk">Check</button><button class="chip erase" aria-pressed="false">Erase</button><button class="chip iclr">Clear all</button></div>
     <div class="fb ifb" aria-live="polite"></div>`;
   el.appendChild(q0);
   const cv = q0.querySelector("canvas"), fb = q0.querySelector(".ifb"), list = q0.querySelector(".ilist");
   let pts = [], solved = false;
+  const er = eraseBtn(q0, cv);
   const render = () => {
     draw(cv, { points: pts.map(t => ({ ...t, kind: solved ? "int" : (t.bad ? "wrong" : "user"), label: solved ? `(${M(t.x)}, 0)` : "", left: t.x === Math.min(p, q) })) });
     list.textContent = "Your points: " + (pts.length ? pts.map(t => `(${M(t.x)}, ${M(t.y)})`).join("  ") : "none yet");
@@ -594,7 +571,7 @@ function tapInts(el, num, p, q, onRight) {
     const r = cv.getBoundingClientRect();
     const x = Math.round((e.clientX - r.left) / r.width * 20 - 10), y = Math.round(10 - (e.clientY - r.top) / r.height * 20);
     const i = pts.findIndex(t => t.x === x && t.y === y);
-    if (i >= 0) pts.splice(i, 1); else pts.push({ x, y });
+    if (i >= 0) pts.splice(i, 1); else if (!er.on) pts.push({ x, y });
     pts.forEach(t => t.bad = false); render();
   });
   q0.querySelector(".iclr").onclick = () => { if (solved) return; pts = []; fb.textContent = ""; render(); };
@@ -604,7 +581,7 @@ function tapInts(el, num, p, q, onRight) {
     pts.forEach(t => t.bad = !good(t));
     const ok = pts.length === 2 && pts.every(good) && pts[0].x !== pts[1].x;
     if (ok) {
-      solved = true; fb.className = "fb ifb right";
+      solved = true; er.off(); fb.className = "fb ifb right";
       fb.textContent = `Yes! The x-intercepts are (${M(p)}, 0) and (${M(q)}, 0). The vertex is right in the middle of them.`;
       onRight && onRight();
     } else {
@@ -622,8 +599,10 @@ const plus = (a, b) => `${M(a)} + ${b < 0 ? `(${M(b)})` : b}`;   // −3 + (−7
 const AVG = `<div class="formula"><span class="fx">x = <span class="frac"><span><span class="cb">p</span> + <span class="cc">q</span></span><span>2</span></span></span><span class="fy">the middle of the x-intercepts</span></div>`;
 
 function stepMiddle(el) {
-  el.innerHTML = `<h1>The vertex is in the middle</h1>
-    <p class="big">A parabola is symmetric. The vertex is <b>exactly halfway</b> between the two x-intercepts.</p>
+  el.innerHTML = `<h1>The vertex is in the middle</h1>`;
+  graphBox(el, { axis: 4, curves: [{ a: 1, h: 4, k: -4 }], points: [{ x: 2, y: 0, kind: "int", label: "(2, 0)", left: true }, { x: 6, y: 0, kind: "int", label: "(6, 0)", left: false }] },
+    `<span>y = (x − 2)(x − 6)</span><span class="ov">middle: x = 4</span>`);
+  addHTML(el, `<p class="big">A parabola is symmetric. The vertex is <b>exactly halfway</b> between the two x-intercepts.</p>
     <div class="eq">x = <span class="frac"><span><span class="cb">p</span> + <span class="cc">q</span></span><span>2</span></span></div>
     <div class="rule">
       <div><b>Average them</b><span>add the two x-intercepts, then divide by 2</span></div>
@@ -635,14 +614,7 @@ function stepMiddle(el) {
       <span class="lbl">x-intercepts: (2, 0) and (6, 0)</span>
       <div>x = <span class="frac"><span>2 + 6</span><span>2</span></span> = <span class="frac"><span>8</span><span>2</span></span> = <span class="ans">4</span></div>
       <span class="lbl">The dashed line x = 4 is right in the middle of 2 and 6.</span>
-    </div>`;
-  graphBox(el, { axis: 4, curves: [{ a: 1, h: 4, k: -4 }], points: [{ x: 2, y: 0, kind: "int", label: "(2, 0)", left: true }, { x: 6, y: 0, kind: "int", label: "(6, 0)", left: false }] },
-    `<span>y = (x − 2)(x − 6)</span><span class="ov">middle: x = 4</span>`);
-  question(el, "The x-intercepts are (−2, 0) and (4, 0). What is the x of the vertex?", ["1", "2", "3"], "1",
-    "(−2 + 4) ÷ 2 = 2 ÷ 2 = 1.",
-    () => question(el, "The x-intercepts are (−5, 0) and (1, 0). What is the x of the vertex?", ["−3", "−2", "2"], "−2",
-      "(−5 + 1) ÷ 2 = −4 ÷ 2 = −2.", null, "Not quite. Add −5 and 1, then divide by 2."),
-    "Not quite. Add −2 and 4, then divide by 2.");
+    </div>`);
 }
 
 function stepMidTry(el, [p, q], n) {
@@ -733,7 +705,7 @@ function stepEnd(el) {
       <div><b>You are done!</b><span>Show your teacher your completed notes.</span></div>
     </div>
     <p class="muted">Need to fill something in? Tap any dot at the top to go back to that step.</p>`;
-  const parts = ["Part 1: Vertex form", "Part 2: Graphing from vertex form", "Part 3: What is intercept form?", "Part 4: The vertex is in the middle", "Part 5: Intercept form to vertex form", "Part 6: Practice from intercept form"];
+  const parts = ["Part 1: What is intercept form?", "Part 2: The vertex is in the middle", "Part 3: Intercept form to vertex form", "Part 4: Practice from intercept form"];
   const box = el.querySelector("#checks"), done = el.querySelector("#done");
   const upd = () => { done.hidden = [...box.querySelectorAll("input")].some(c => !c.checked); };
   parts.forEach((p, i) => { const l = document.createElement("label"); l.innerHTML = `<input type="checkbox" id="np${i}"> ${p}`; l.querySelector("input").onchange = upd; box.appendChild(l); });
@@ -743,8 +715,6 @@ function stepEnd(el) {
 const MID = [[1, 7], [-6, 2]];
 const INTP = [[1, -2, 4], [-1, -5, 1], [-2, -3, -7]];
 const steps = [
-  stepVFReview,
-  stepGraphVF,
   stepIntWhat, stepMiddle,
   ...MID.map((e, i) => el => stepMidTry(el, e, i + 1)),
   stepIntRule,
