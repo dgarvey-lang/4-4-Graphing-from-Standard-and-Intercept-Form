@@ -217,6 +217,10 @@ body.wb-on .wrap { padding-bottom: 50vh; }
 .wb-sep { width: 1px; height: 22px; background: var(--line); margin: 0 2px; }
 .wb canvas { flex: 1; width: 100%; min-height: 0; touch-action: none; cursor: crosshair; display: block; background: var(--paper); }
 .wrap { padding-bottom: 90px; }
+/* words that go in the blanks on the notes sheet */
+u.fill { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--accent); }
+.fillnote { background: var(--accent-soft); border-radius: 8px; padding: 8px 12px; font-size: 15px; }
+.rule.steps.notes-steps b { min-width: 1.5em; }
 </style>
 </head>
 <body>
@@ -528,21 +532,23 @@ function wireMult(q, a) {
 // ================= INTERCEPT FORM =================
 function stepIntWhat(el) {
   el.innerHTML = `<h1 class="big">What is intercept form?</h1>
+    <p class="fillnote">Words that are <u class="fill">bold and underlined</u> go in the blanks on your notes sheet.</p>
     <p class="big">A quadratic is in <b>intercept form</b> when it looks like this:</p>
-    <div class="eq">y = <span class="ca">a</span>(x − <span class="cb">p</span>)(x − <span class="cc">q</span>)</div>
+    <div class="eq">Intercept form: y = <span class="ca">a</span>(x − <u class="fill"><span class="cb">p</span></u>)(x − <u class="fill"><span class="cc">q</span></u>)</div>
     <div class="rule">
-      <div><b><span class="ca">a</span></b><span>the same a as always: the y-multiplier</span></div>
-      <div><b><span class="cb">p</span> and <span class="cc">q</span></b><span>the <b>x-intercepts</b>: where the graph crosses the x-axis, (p, 0) and (q, 0)</span></div>
-      <div><b>Watch the sign</b><span>like vertex form, the sign flips: (x − 2) → x = 2, (x + 2) → x = −2</span></div>
+      <div><b><span class="cb">p</span> and <span class="cc">q</span></b><span>p and q are the <u class="fill">x-intercepts</u>: where the graph crosses the <u class="fill">x</u>-axis.</span></div>
+      <div><b>The points</b><span>The x-intercepts are the points (p, <u class="fill">0</u>) and (q, <u class="fill">0</u>).</span></div>
+      <div><b>The sign flips</b><span>(x − 2) gives x = <u class="fill">2</u> &nbsp;&nbsp; (x + 2) gives x = <u class="fill">−2</u></span></div>
+      <div><b><span class="ca">a</span></b><span>a is the same a as always: the <u class="fill">y-multiplier</u>.</span></div>
       <div><b>Our plan</b><span>graph the x-intercepts, find the vertex in the middle, then write it in <b>vertex form</b></span></div>
     </div>
     <div class="work"><span class="tag">Example</span>
-      <div>y = (x − 2)(x − 6)</div>
-      <span class="lbl">The x-intercepts are (2, 0) and (6, 0), the purple dots.</span>
+      <div>y = (x − 2)(x − 6): &nbsp; x-intercepts (<u class="fill">2</u>, 0) and (<u class="fill">6</u>, 0)</div>
+      <span class="lbl">They are the purple dots on the graph.</span>
     </div>`;
   graphBox(el, { curves: [{ a: 1, h: 4, k: -4 }], points: [{ x: 2, y: 0, kind: "int", label: "(2, 0)", left: true }, { x: 6, y: 0, kind: "int", label: "(6, 0)", left: false }] },
     `<span>y = (x − 2)(x − 6)</span>`);
-  question(el, "What are the x-intercepts of y = (x + 2)(x − 4)?", ["(2, 0) and (−4, 0)", "(−2, 0) and (4, 0)", "(2, 0) and (4, 0)"], "(−2, 0) and (4, 0)",
+  question(el, "y = (x + 2)(x − 4): what are the x-intercepts? (This one is on your notes too.)", ["(2, 0) and (−4, 0)", "(−2, 0) and (4, 0)", "(2, 0) and (4, 0)"], "(−2, 0) and (4, 0)",
     "(x + 2) gives x = −2, and (x − 4) gives x = 4.",
     () => question(el, "Which equation is in intercept form?", ["y = x² − 2x − 8", "y = (x − 1)² − 9", "y = (x + 2)(x − 4)"], "y = (x + 2)(x − 4)",
       "Intercept form is two sets of parentheses multiplied together. y = (x − 1)² − 9 is vertex form, and y = x² − 2x − 8 has no parentheses."),
@@ -602,18 +608,18 @@ function stepMiddle(el) {
   el.innerHTML = `<h1>The vertex is in the middle</h1>`;
   graphBox(el, { axis: 4, curves: [{ a: 1, h: 4, k: -4 }], points: [{ x: 2, y: 0, kind: "int", label: "(2, 0)", left: true }, { x: 6, y: 0, kind: "int", label: "(6, 0)", left: false }] },
     `<span>y = (x − 2)(x − 6)</span><span class="ov">middle: x = 4</span>`);
-  addHTML(el, `<p class="big">A parabola is symmetric. The vertex is <b>exactly halfway</b> between the two x-intercepts.</p>
-    <div class="eq">x = <span class="frac"><span><span class="cb">p</span> + <span class="cc">q</span></span><span>2</span></span></div>
+  addHTML(el, `<p class="big">A parabola is <u class="fill">symmetric</u>. The vertex is exactly <u class="fill">halfway</u> between the x-intercepts.</p>
+    <div class="eq">x of the vertex: x = <u class="fill"><span class="frac"><span><span class="cb">p</span> + <span class="cc">q</span></span><span>2</span></span></u></div>
     <div class="rule">
-      <div><b>Average them</b><span>add the two x-intercepts, then divide by 2</span></div>
+      <div><b>Average them</b><span>Add the two x-intercepts, then divide by <u class="fill">2</u>.</span></div>
       <div><b>Or count</b><span>count the boxes between them and go halfway</span></div>
       <div><b>This is only x</b><span>it is the x of the vertex. We still need y.</span></div>
     </div>
     <div class="work"><span class="tag">Example</span>
       <div>y = (x − 2)(x − 6)</div>
       <span class="lbl">x-intercepts: (2, 0) and (6, 0)</span>
-      <div>x = <span class="frac"><span>2 + 6</span><span>2</span></span> = <span class="frac"><span>8</span><span>2</span></span> = <span class="ans">4</span></div>
-      <span class="lbl">The dashed line x = 4 is right in the middle of 2 and 6.</span>
+      <div>x = ( <u class="fill">2</u> + <u class="fill">6</u> ) ÷ 2 = <u class="fill">4</u></div>
+      <span class="lbl">The dashed line x = 4 is right in the middle of 2 and 6. On your notes, plot the x-intercepts and draw a dashed line in the middle.</span>
     </div>`);
 }
 
@@ -634,23 +640,22 @@ function stepMidTry(el, [p, q], n) {
 function stepIntRule(el) {
   el.innerHTML = `<h1>Intercept form to vertex form</h1>
     <div class="eq">y = <span class="ca">a</span>(x − p)(x − q)</div>
-    <div class="rule steps">
-      <div><b>1. Graph p and q</b><span>plot the x-intercepts (p, 0) and (q, 0). The sign flips!</span></div>
-      <div><b>2. Find x</b><span>the middle: x = (p + q) ÷ 2</span></div>
-      <div><b>3. Find y</b><span>plug x into the intercept form</span></div>
-      <div><b>4. Vertex form</b><span>y = a(x − h)² + k, with the same a</span></div>
-      <div><b>5. Graph</b><span>vertex, then the pattern. It goes through the x-intercepts.</span></div>
+    <div class="rule steps notes-steps">
+      <div><b>1.</b><span><u class="fill">Graph</u> the x-intercepts (p, 0) and (q, 0). The sign <u class="fill">flips</u>!</span></div>
+      <div><b>2.</b><span>Find x of the vertex: the <u class="fill">middle</u>. &nbsp;x = (p + q) ÷ 2</span></div>
+      <div><b>3.</b><span>Find y of the vertex: <u class="fill">plug</u> x into the intercept form.</span></div>
+      <div><b>4.</b><span>Write vertex form: y = a(x − h)² + k &nbsp;(a stays the <u class="fill">same</u>)</span></div>
+      <div><b>5.</b><span>Graph: vertex, then the pattern. It goes through the x-intercepts.</span></div>
     </div>
     <div class="work"><span class="tag">Example</span>
       <div>y = (x − 2)(x − 6)</div>
-      <span class="lbl">1. x-intercepts: (2, 0) and (6, 0)</span>
-      <span class="lbl">2. The middle</span>
-      <div>x = <span class="frac"><span>2 + 6</span><span>2</span></span> = 4</div>
-      <span class="lbl">3. Plug x = 4 into the intercept form</span>
-      <div>y = (4 − 2)(4 − 6) = (2)(−2) = −4</div>
-      <div>Vertex (4, −4)</div>
-      <span class="lbl">4. a = 1, so the vertex form is</span>
-      <div class="ans">y = (x − 4)² − 4</div>
+      <div>x-intercepts: ( <u class="fill">2</u> , 0 ) and ( <u class="fill">6</u> , 0 )</div>
+      <div>x = ( <u class="fill">2</u> + <u class="fill">6</u> ) ÷ 2 = <u class="fill">4</u></div>
+      <span class="lbl">Plug x = 4 into the intercept form</span>
+      <div>y = ( <u class="fill">4</u> − 2)( <u class="fill">4</u> − 6) = ( <u class="fill">2</u> )( <u class="fill">−2</u> ) = <u class="fill">−4</u></div>
+      <div>Vertex: ( <u class="fill">4</u> , <u class="fill">−4</u> )</div>
+      <span class="lbl">a = 1, so a stays 1</span>
+      <div>Vertex form: y = <u class="fill">(x − 4)² − 4</u></div>
     </div>`;
   graphBox(el, { axis: 4, curves: [{ a: 1, h: 4, k: -4 }], pattern: { a: 1, h: 4, k: -4, n: 2 },
     points: [...ptsFor(1, 4, -4, 2), { x: 2, y: 0, kind: "int" }, { x: 6, y: 0, kind: "int" }, { x: 4, y: -4, kind: "vertex", label: "(4, −4)", below: true }] },
