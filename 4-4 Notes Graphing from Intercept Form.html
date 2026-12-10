@@ -542,17 +542,19 @@ function stepIntWhat(el) {
       <div><b><span class="ca">a</span></b><span>a is the same a as always: the <u class="fill">y-multiplier</u>.</span></div>
       <div><b>Our plan</b><span>graph the x-intercepts, find the vertex in the middle, then write it in <b>vertex form</b></span></div>
     </div>
-    <div class="work"><span class="tag">Example</span>
-      <div>y = (x − 2)(x − 6): &nbsp; x-intercepts (<u class="fill">2</u>, 0) and (<u class="fill">6</u>, 0)</div>
-      <span class="lbl">They are the purple dots on the graph.</span>
-    </div>`;
-  graphBox(el, { curves: [{ a: 1, h: 4, k: -4 }], points: [{ x: 2, y: 0, kind: "int", label: "(2, 0)", left: true }, { x: 6, y: 0, kind: "int", label: "(6, 0)", left: false }] },
-    `<span>y = (x − 2)(x − 6)</span>`);
-  question(el, "y = (x + 2)(x − 4): what are the x-intercepts? (This one is on your notes too.)", ["(2, 0) and (−4, 0)", "(−2, 0) and (4, 0)", "(2, 0) and (4, 0)"], "(−2, 0) and (4, 0)",
+`;
+  graphBox(el, { curves: [{ a: 1, h: 4, k: -4 }], points: [{ x: 2, y: 0, kind: "int" }, { x: 6, y: 0, kind: "int" }] },
+    `<span>y = (x − 2)(x − 6). The purple dots are the x-intercepts.</span>`);
+  boxes(el, "Example: y = (x − 2)(x − 6)",
+    `<div class="bxrow">x-intercepts ( ${B(0, "first x-intercept")} , 0 ) and ( ${B(1, "second x-intercept")} , 0 )</div>`,
+    [[2, 6], [6, 2]],
+    "The sign flips: (x − 2) gives x = 2. What does (x − 6) give?",
+    "The x-intercepts are (2, 0) and (6, 0). They are the purple dots on the graph.",
+    () => question(el, "y = (x + 2)(x − 4): what are the x-intercepts? (This one is on your notes too.)", ["(2, 0) and (−4, 0)", "(−2, 0) and (4, 0)", "(2, 0) and (4, 0)"], "(−2, 0) and (4, 0)",
     "(x + 2) gives x = −2, and (x − 4) gives x = 4.",
     () => question(el, "Which equation is in intercept form?", ["y = x² − 2x − 8", "y = (x − 1)² − 9", "y = (x + 2)(x − 4)"], "y = (x + 2)(x − 4)",
       "Intercept form is two sets of parentheses multiplied together. y = (x − 1)² − 9 is vertex form, and y = x² − 2x − 8 has no parentheses."),
-    "Not quite. The sign flips: (x + 2) means x = −2.");
+    "Not quite. The sign flips: (x + 2) means x = −2."));
 }
 
 // tap the two x-intercepts onto a grid
@@ -615,12 +617,13 @@ function stepMiddle(el) {
       <div><b>Or count</b><span>count the boxes between them and go halfway</span></div>
       <div><b>This is only x</b><span>it is the x of the vertex. We still need y.</span></div>
     </div>
-    <div class="work"><span class="tag">Example</span>
-      <div>y = (x − 2)(x − 6)</div>
-      <span class="lbl">x-intercepts: (2, 0) and (6, 0)</span>
-      <div>x = ( <u class="fill">2</u> + <u class="fill">6</u> ) ÷ 2 = <u class="fill">4</u></div>
-      <span class="lbl">The dashed line x = 4 is right in the middle of 2 and 6. On your notes, plot the x-intercepts and draw a dashed line in the middle.</span>
-    </div>`);
+`);
+  boxes(el, "Example: y = (x − 2)(x − 6)",
+    `<p class="small muted">x-intercepts: (2, 0) and (6, 0). On your notes, plot them and draw a dashed line in the middle.</p>
+     <div class="bxrow">x = ( ${B(0, "first x-intercept")} + ${B(1, "second x-intercept")} ) ÷ 2 = ${B(2, "x of vertex")}</div>`,
+    [[2, 6, 4], [6, 2, 4]],
+    "Put the two x-intercepts in the parentheses, add them, then divide by 2.",
+    "(2 + 6) ÷ 2 = 8 ÷ 2 = 4. The dashed line x = 4 is right in the middle of 2 and 6.");
 }
 
 function stepMidTry(el, [p, q], n) {
@@ -647,22 +650,33 @@ function stepIntRule(el) {
       <div><b>4.</b><span>Write vertex form: y = a(x − h)² + k &nbsp;(a stays the <u class="fill">same</u>)</span></div>
       <div><b>5.</b><span>Graph: vertex, then the pattern. It goes through the x-intercepts.</span></div>
     </div>
-    <div class="work"><span class="tag">Example</span>
-      <div>y = (x − 2)(x − 6)</div>
-      <div>x-intercepts: ( <u class="fill">2</u> , 0 ) and ( <u class="fill">6</u> , 0 )</div>
-      <div>x = ( <u class="fill">2</u> + <u class="fill">6</u> ) ÷ 2 = <u class="fill">4</u></div>
-      <span class="lbl">Plug x = 4 into the intercept form</span>
-      <div>y = ( <u class="fill">4</u> − 2)( <u class="fill">4</u> − 6) = ( <u class="fill">2</u> )( <u class="fill">−2</u> ) = <u class="fill">−4</u></div>
-      <div>Vertex: ( <u class="fill">4</u> , <u class="fill">−4</u> )</div>
-      <span class="lbl">a = 1, so a stays 1</span>
-      <div>Vertex form: y = <u class="fill">(x − 4)² − 4</u></div>
-    </div>`;
-  graphBox(el, { axis: 4, curves: [{ a: 1, h: 4, k: -4 }], pattern: { a: 1, h: 4, k: -4, n: 2 },
-    points: [...ptsFor(1, 4, -4, 2), { x: 2, y: 0, kind: "int" }, { x: 6, y: 0, kind: "int" }, { x: 4, y: -4, kind: "vertex", label: "(4, −4)", below: true }] },
-    `<span>y = (x − 4)² − 4</span><span class="ov">over</span><span class="upk">up</span>`);
-  addHTML(el, `<p class="muted">Check: the graph goes through (2, 0) and (6, 0), just like the intercept form said.</p>`);
-  question(el, "For y = (x − 1)(x − 5), what is y at the vertex? (x = 3)", ["−4", "4", "−8"], "−4", "y = (3 − 1)(3 − 5) = (2)(−2) = −4.",
-    null, "Not quite. Plug 3 into both parentheses: (3 − 1)(3 − 5).");
+`;
+  window.__redraw = null;
+  const ex = document.createElement("div"); ex.style.cssText = "display:flex;flex-direction:column;gap:16px";
+  addHTML(el, `<div class="eq" style="font-size:22px">Example: y = (x − 2)(x − 6)</div>`);
+  el.appendChild(ex);
+  boxes(ex, "1. Graph the x-intercepts. What are they?",
+    `<div class="bxrow">x-intercepts: ( ${B(0, "first x-intercept")} , 0 ) and ( ${B(1, "second x-intercept")} , 0 )</div>`,
+    [[2, 6], [6, 2]], "The sign flips: (x − 2) gives x = 2, and (x − 6) gives x = ?",
+    "(2, 0) and (6, 0).",
+    () => boxes(ex, "2. Find x of the vertex: the middle.",
+      `<div class="bxrow">x = ( ${B(0, "first x-intercept")} + ${B(1, "second x-intercept")} ) ÷ 2 = ${B(2, "x of vertex")}</div>`,
+      [[2, 6, 4], [6, 2, 4]], "Add the two x-intercepts, then divide by 2.",
+      "(2 + 6) ÷ 2 = 4.",
+      () => boxes(ex, "3. Find y of the vertex: plug x = 4 into the intercept form.",
+        `<div class="bxrow">y = ( ${B(0, "x")} − 2 )( ${B(1, "x")} − 6 ) = ( ${B(2, "first factor")} )( ${B(3, "second factor")} ) = ${B(4, "y")}</div>
+         <div class="bxrow">Vertex: ( ${B(5, "x of vertex")} , ${B(6, "y of vertex")} )</div>`,
+        [4, 4, 2, -2, -4, 4, -4],
+        v => v[0] !== 4 || v[1] !== 4 ? "Put x = 4 in both boxes." : v[2] !== 2 || v[3] !== -2 ? "Work out each parentheses: 4 − 2 and 4 − 6." : "Multiply (2)(−2). The vertex is (x, y).",
+        "y = (4 − 2)(4 − 6) = (2)(−2) = −4. The vertex is (4, −4).",
+        () => vfChoice(ex, "4. Write vertex form. a stays the same (a = 1).", 1, 4, -4, () => {
+          graphBox(ex, { axis: 4, curves: [{ a: 1, h: 4, k: -4 }], pattern: { a: 1, h: 4, k: -4, n: 2 },
+            points: [...ptsFor(1, 4, -4, 2), { x: 2, y: 0, kind: "int" }, { x: 6, y: 0, kind: "int" }, { x: 4, y: -4, kind: "vertex", label: "(4, −4)", below: true }] },
+            `<span>y = (x − 4)² − 4</span><span class="ov">over</span><span class="upk">up</span>`);
+          addHTML(ex, `<p class="muted">5. Graph: vertex, then the pattern. It goes through (2, 0) and (6, 0), just like the intercept form said.</p>`);
+          question(ex, "Try one: for y = (x − 1)(x − 5), what is y at the vertex? (x = 3)", ["−4", "4", "−8"], "−4", "y = (3 − 1)(3 − 5) = (2)(−2) = −4.",
+            null, "Not quite. Plug 3 into both parentheses: (3 − 1)(3 − 5).");
+        }))));
 }
 
 function stepIntPractice(el, [a, p, q], n, total, own) {
