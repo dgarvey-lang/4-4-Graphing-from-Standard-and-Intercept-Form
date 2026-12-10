@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>4-4 Notes Graphing from Standard Form and Intercept Form</title>
+<title>4-4 Notes Graphing from Intercept Form</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
@@ -215,7 +215,7 @@ body.wb-on .wrap { padding-bottom: 50vh; }
 
 <div class="wrap">
   <header>
-    <div class="lesson">4.4 · Graphing from Standard Form and Intercept Form</div>
+    <div class="lesson">4.4 · Graphing from Intercept Form</div>
     <div class="dots" id="dots"></div>
   </header>
   <main id="step" class="step" style="display:flex;flex-direction:column;gap:16px"></main>
@@ -275,14 +275,6 @@ function parseNum(s) {
 }
 const xt = v => (v === 1 ? "" : v === -1 ? "−" : M(v)) + "x";       // 1 -> x, -1 -> −x
 const fmtA = a => a === 1 ? "" : a === -1 ? "−" : M(a);
-// standard form, colored: y = ax² + bx + c
-function stdHTML(a, b, c, color = true) {
-  const w = (cls, t) => color ? `<span class="${cls}">${t}</span>` : t;
-  let s = "y = " + w("ca", fmtA(a)) + "x²";
-  if (b) s += ` ${b > 0 ? "+" : "−"} ` + w("cb", Math.abs(b) === 1 ? "" : Math.abs(b)) + "x";
-  if (c) s += ` ${c > 0 ? "+" : "−"} ` + w("cc", Math.abs(c));
-  return s;
-}
 // vertex form: y = a(x − h)² + k
 const par = h => h === 0 ? "x" : `(x ${h > 0 ? "−" : "+"} ${Math.abs(h)})`;
 function vfHTML(a, h, k, color = true) {
@@ -296,11 +288,7 @@ function intHTML(a, p, q, color = true) {
   const A = color ? `<span class="ca">${fmtA(a)}</span>` : fmtA(a);
   return `y = ${A}${par(p)}${par(q)}`;
 }
-const vx = (a, b) => -b / (2 * a);
-const fy = (a, b, c, x) => a * x * x + b * x + c;
 const B = (i, label) => `<input data-i="${i}" inputmode="text" autocomplete="off" aria-label="${label}">`;
-const FORMULA = `<div class="formula"><span class="fx">x = <span class="frac"><span>−<span class="cb">b</span></span><span>2<span class="ca">a</span></span></span></span><span class="fy">then plug x in to find y</span></div>`;
-
 // ---------- graph ----------
 // o: curves [{a,h,k,parent}], points [{x,y,kind,label}], pattern {a,h,k,n}, axis (x value)
 function draw(cv, o) {
@@ -510,48 +498,30 @@ function wireMult(q, a) {
   };
 }
 
-// ================= PART 1: STANDARD FORM =================
-function stepToVF(el) {
-  el.innerHTML = `<h1 class="big">From standard form to vertex form</h1>
-    <p>In 4-3 you found the vertex from standard form. Once you have the <b>vertex</b> and <b>a</b>, you can write the equation in <b>vertex form</b>:</p>
+// ================= PART 1: VERTEX FORM REVIEW =================
+function stepVFReview(el) {
+  el.innerHTML = `<h1 class="big">Review: vertex form</h1>
+    <p>Our goal is to take an equation in <b>intercept form</b>, find its vertex, and write it in <b>vertex form</b> so we can graph it. First, a quick review of vertex form:</p>
     <div class="eq">y = <span class="ca">a</span>(x − h)² + k</div>
     <div class="rule">
-      <div><b><span class="ca">a</span></b><span>the <b>same a</b> as in standard form (the number in front of x²)</span></div>
+      <div><b><span class="ca">a</span></b><span>goes in front of the parentheses. It is the <b>same a</b> as in intercept form.</span></div>
       <div><b>h</b><span>the x of the vertex</span></div>
       <div><b>k</b><span>the y of the vertex</span></div>
       <div><b>Sign on h</b><span>it shows up with the <b>opposite</b> sign: x = 3 → (x − 3), x = −2 → (x + 2)</span></div>
       <div><b>Sign on k</b><span>k keeps its sign: y = −4 → − 4 at the end</span></div>
     </div>
     <div class="work"><span class="tag">Example</span>
-      <div>${stdHTML(1, -6, 5)}</div>
-      <span class="lbl">From 4-3: x = −(−6) / 2(1) = 3, and y = (3)² − 6(3) + 5 = −4</span>
       <div><span class="ca">a = 1</span> &nbsp; vertex (3, −4)</div>
       <div class="ans">y = (x − 3)² − 4</div>
     </div>`;
   graphBox(el, { curves: [{ a: 1, h: 3, k: -4 }], points: [{ x: 3, y: -4, kind: "vertex", label: "(3, −4)", below: true }] },
-    `<span>y = x² − 6x + 5 is the same as y = (x − 3)² − 4</span>`);
+    `<span>y = (x − 3)² − 4</span>`);
   question(el, "The vertex is (−5, 2) and a = 1. What is the vertex form?", ["y = (x − 5)² + 2", "y = (x + 5)² + 2", "y = (x + 5)² − 2"], "y = (x + 5)² + 2",
     "x = −5 shows up as (x + 5), and k = 2 stays + 2.",
     () => question(el, "The vertex is (2, −7) and a = 3. What is the vertex form?", ["y = (x − 2)² − 7", "y = 3(x + 2)² − 7", "y = 3(x − 2)² − 7"], "y = 3(x − 2)² − 7",
       "a = 3 goes in front, x = 2 shows up as (x − 2), and k = −7 stays − 7.", null,
       o => o.startsWith("y = (") ? "Don't forget a. It goes in front of the parentheses." : "Check the sign inside the parentheses. x = 2 means (x − 2)."),
     "Check the signs. h shows up with the opposite sign, and k keeps its sign.");
-}
-
-function stepWriteVF(el, [a, b, c], n) {
-  const h = vx(a, b), k = fy(a, b, c, h);
-  el.innerHTML = `<h1>Fill in the boxes ${n} of 2: write it in vertex form</h1>
-    <div class="eq">${stdHTML(a, b, c)}</div>
-    ${FORMULA}`;
-  window.__redraw = null;
-  boxes(el, "1. Find a and the vertex.",
-    `<p class="small muted">Use the calculator for the y value. Show your work in your notes.</p>
-     <div class="bxrow">a = ${B(0, "a")}</div>
-     <div class="bxrow">Vertex: ( ${B(1, "x of vertex")} , ${B(2, "y of vertex")} )</div>`,
-    [a, h, k],
-    v => v[0] !== a ? "a is the number in front of x², with its sign." : v[1] !== h ? `x = −b / 2a. Here b = ${M(b)} and a = ${M(a)}.` : `Your x is right. Plug x = ${M(h)} into the equation to get y.`,
-    `a = ${M(a)}. x = ${M(-b)} ÷ ${M(2 * a)} = ${M(h)}, and y = ${M(k)}. The vertex is (${M(h)}, ${M(k)}).`,
-    () => vfChoice(el, "2. Now write it in vertex form.", a, h, k));
 }
 
 function stepGraphVF(el) {
@@ -579,22 +549,6 @@ function stepGraphVF(el) {
     "Not quite. The pattern number for over 1 is 1. Multiply it by a = 2.");
 }
 
-function stepSFPractice(el, [a, b, c], n, total) {
-  const h = vx(a, b), k = fy(a, b, c, h);
-  el.innerHTML = `<h1>Practice ${n} of ${total}: standard form → vertex form → graph</h1>
-    <div class="eq">${stdHTML(a, b, c)}</div>
-    ${FORMULA}
-    <div id="more" style="display:flex;flex-direction:column;gap:16px"></div>`;
-  window.__redraw = null;
-  const more = el.querySelector("#more");
-  boxes(more, "1. Find a and the vertex.",
-    `<div class="bxrow">a = ${B(0, "a")} &nbsp; Vertex: ( ${B(1, "x of vertex")} , ${B(2, "y of vertex")} )</div>`,
-    [a, h, k],
-    v => v[0] !== a ? "a is the number in front of x², with its sign." : v[1] !== h ? `x = −b / 2a. Here b = ${M(b)} and a = ${M(a)}.` : `Your x is right. Plug x = ${M(h)} into the equation to get y.`,
-    `a = ${M(a)} and the vertex is (${M(h)}, ${M(k)}).`,
-    () => vfChoice(more, "2. Write it in vertex form.", a, h, k, () => plot(more, 3, a, h, k)));
-}
-
 // ================= PART 2: INTERCEPT FORM =================
 function stepIntWhat(el) {
   el.innerHTML = `<h1 class="big">What is intercept form?</h1>
@@ -615,7 +569,7 @@ function stepIntWhat(el) {
   question(el, "What are the x-intercepts of y = (x + 2)(x − 4)?", ["(2, 0) and (−4, 0)", "(−2, 0) and (4, 0)", "(2, 0) and (4, 0)"], "(−2, 0) and (4, 0)",
     "(x + 2) gives x = −2, and (x − 4) gives x = 4.",
     () => question(el, "Which equation is in intercept form?", ["y = x² − 2x − 8", "y = (x − 1)² − 9", "y = (x + 2)(x − 4)"], "y = (x + 2)(x − 4)",
-      "Intercept form is two sets of parentheses multiplied together. y = (x − 1)² − 9 is vertex form, and y = x² − 2x − 8 is standard form."),
+      "Intercept form is two sets of parentheses multiplied together. y = (x − 1)² − 9 is vertex form, and y = x² − 2x − 8 has no parentheses."),
     "Not quite. The sign flips: (x + 2) means x = −2.");
 }
 
@@ -763,16 +717,15 @@ function stepIntPractice(el, [a, p, q], n, total, own) {
 
 function stepEnd(el) {
   el.innerHTML = `<h1>Almost done!</h1>
-    <p>You can now graph a parabola from standard form or intercept form, by changing it into vertex form.</p>
+    <p>You can now graph a parabola from intercept form, by changing it into vertex form.</p>
     <div class="rule">
       <div><b>Vertex form</b><span>y = a(x − h)² + k, vertex (h, k)</span></div>
-      <div><b>From standard form</b><span>find the vertex (x = −b / 2a, plug in for y), keep the same a</span></div>
       <div><b>From intercept form</b><span>graph the x-intercepts, x = (p + q) ÷ 2, then plug x into the intercept form for y</span></div>
       <div><b>Graph</b><span>vertex, then over 1 up 1 × a, over 2 up 4 × a</span></div>
     </div>
     <div class="notes">
       <h2>Make sure your notes are filled out</h2>
-      <p>Check off each part of your <b>4-4 Notes Graphing from Standard Form and Intercept Form</b> sheet when it is complete.</p>
+      <p>Check off each part of your <b>4-4 Notes Graphing from Intercept Form</b> sheet when it is complete.</p>
       <div class="checks" id="checks"></div>
     </div>
     <div class="finish" id="done" hidden>
@@ -780,22 +733,18 @@ function stepEnd(el) {
       <div><b>You are done!</b><span>Show your teacher your completed notes.</span></div>
     </div>
     <p class="muted">Need to fill something in? Tap any dot at the top to go back to that step.</p>`;
-  const parts = ["Part 1: Standard form to vertex form", "Part 2: Graphing from vertex form", "Part 3: Practice from standard form", "Part 4: What is intercept form?", "Part 5: The vertex is in the middle", "Part 6: Intercept form to vertex form", "Part 7: Practice from intercept form"];
+  const parts = ["Part 1: Vertex form", "Part 2: Graphing from vertex form", "Part 3: What is intercept form?", "Part 4: The vertex is in the middle", "Part 5: Intercept form to vertex form", "Part 6: Practice from intercept form"];
   const box = el.querySelector("#checks"), done = el.querySelector("#done");
   const upd = () => { done.hidden = [...box.querySelectorAll("input")].some(c => !c.checked); };
   parts.forEach((p, i) => { const l = document.createElement("label"); l.innerHTML = `<input type="checkbox" id="np${i}"> ${p}`; l.querySelector("input").onchange = upd; box.appendChild(l); });
   window.__redraw = null;
 }
 
-const WRITE = [[1, -4, 7], [-3, -12, 5]];
-const SFP = [[1, 4, 1], [-1, 6, -5], [2, -8, 3]];
 const MID = [[1, 7], [-6, 2]];
 const INTP = [[1, -2, 4], [-1, -5, 1], [-2, -3, -7]];
 const steps = [
-  stepToVF,
-  ...WRITE.map((e, i) => el => stepWriteVF(el, e, i + 1)),
+  stepVFReview,
   stepGraphVF,
-  ...SFP.map((e, i) => el => stepSFPractice(el, e, i + 1, SFP.length)),
   stepIntWhat, stepMiddle,
   ...MID.map((e, i) => el => stepMidTry(el, e, i + 1)),
   stepIntRule,
