@@ -1,32 +1,26 @@
-%PDF-1.4
+%PDF-1.3
 %‚„œ”
 1 0 obj
 <<
-/Producer (pypdf)
-/Title (4\0554 Notes Graphing from Intercept Form \055 Student)
+/Type /Catalog
+/Pages 2 0 R
 >>
 endobj
 2 0 obj
 <<
 /Type /Pages
 /Count 3
-/Kids [ 4 0 R 8 0 R 12 0 R ]
+/Kids [ 3 0 R 7 0 R 11 0 R ]
 >>
 endobj
 3 0 obj
 <<
-/Type /Catalog
-/Pages 2 0 R
->>
-endobj
-4 0 obj
-<<
-/Contents 5 0 R
+/Contents 4 0 R
 /MediaBox [ 0 0 612 792 ]
 /Resources <<
 /Font <<
-/F1 6 0 R
-/F2 7 0 R
+/F1 5 0 R
+/F2 6 0 R
 >>
 /ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
 >>
@@ -38,9 +32,9 @@ endobj
 /Parent 2 0 R
 >>
 endobj
-5 0 obj
+4 0 obj
 <<
-/Length 13391
+/Length 13366
 >>
 stream
 q
@@ -378,7 +372,6 @@ ET
 0.113725 0.164706 0.2 RG
 0.7 w
 n
-
 Q
 q
 1 0.0 0.0 1 0.0 -104 cm
@@ -678,8 +671,8 @@ BT
 (Part 2\072 The vertex is in the middle) Tj
 T*
 ET
-0.85098 0.886275 0.909804 RG
-0.4 w
+0.5 0.53 0.56 RG
+0.7 w
 n
 388 372 m
 388 542 l
@@ -848,8 +841,8 @@ n
 388 542 m
 558 542 l
 S
-0.490196 0.54902 0.588235 RG
-0.9 w
+0.15 0.18 0.2 RG
+1.3 w
 n
 473 372 m
 473 542 l
@@ -1305,7 +1298,7 @@ Q
 
 endstream
 endobj
-6 0 obj
+5 0 obj
 <<
 /BaseFont /Helvetica
 /Encoding /WinAnsiEncoding
@@ -1314,7 +1307,7 @@ endobj
 /Type /Font
 >>
 endobj
-7 0 obj
+6 0 obj
 <<
 /BaseFont /Helvetica-Bold
 /Encoding /WinAnsiEncoding
@@ -1323,16 +1316,16 @@ endobj
 /Type /Font
 >>
 endobj
-8 0 obj
+7 0 obj
 <<
-/Contents 9 0 R
+/Contents 8 0 R
 /MediaBox [ 0 0 612 792 ]
 /Resources <<
 /Font <<
-/F1 6 0 R
-/F1-0 10 0 R
-/F2 7 0 R
-/F2-0 11 0 R
+/F1 5 0 R
+/F1-0 9 0 R
+/F2 6 0 R
+/F2-0 10 0 R
 >>
 /ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
 >>
@@ -1344,9 +1337,9 @@ endobj
 /Parent 2 0 R
 >>
 endobj
-9 0 obj
+8 0 obj
 <<
-/Length 10703
+/Length 10654
 >>
 stream
 q
@@ -1505,8 +1498,8 @@ BT
 (Example\072   y \075 \050x \055 2\051\050x \055 6\051) Tj
 T*
 ET
-0.85098 0.886275 0.909804 RG
-0.4 w
+0.5 0.53 0.56 RG
+0.7 w
 n
 388 438 m
 388 608 l
@@ -1675,8 +1668,8 @@ n
 388 608 m
 558 608 l
 S
-0.490196 0.54902 0.588235 RG
-0.9 w
+0.15 0.18 0.2 RG
+1.3 w
 n
 473 438 m
 473 608 l
@@ -2018,8 +2011,8 @@ BT
 (1\056   y \075 \050x \053 2\051\050x \055 4\051) Tj
 T*
 ET
-0.85098 0.886275 0.909804 RG
-0.4 w
+0.5 0.53 0.56 RG
+0.7 w
 n
 388 256 m
 388 426 l
@@ -2188,8 +2181,8 @@ n
 388 426 m
 558 426 l
 S
-0.490196 0.54902 0.588235 RG
-0.9 w
+0.15 0.18 0.2 RG
+1.3 w
 n
 473 256 m
 473 426 l
@@ -2447,7 +2440,6 @@ n
 148.241 321.5 m
 258.241 321.5 l
 S
-
 Q
 q
 0.0 0.0 612 792 re
@@ -2495,7 +2487,7 @@ Q
 
 endstream
 endobj
-10 0 obj
+9 0 obj
 <<
 /BaseFont /Helvetica
 /Encoding /WinAnsiEncoding
@@ -2504,7 +2496,7 @@ endobj
 /Type /Font
 >>
 endobj
-11 0 obj
+10 0 obj
 <<
 /BaseFont /Helvetica-Bold
 /Encoding /WinAnsiEncoding
@@ -2513,16 +2505,16 @@ endobj
 /Type /Font
 >>
 endobj
-12 0 obj
+11 0 obj
 <<
-/Contents 13 0 R
+/Contents 12 0 R
 /MediaBox [ 0 0 612 792 ]
 /Resources <<
 /Font <<
-/F1 6 0 R
-/F1-0 14 0 R
-/F2 7 0 R
-/F2-0 15 0 R
+/F1 5 0 R
+/F1-0 13 0 R
+/F2 6 0 R
+/F2-0 14 0 R
 >>
 /ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
 >>
@@ -2534,9 +2526,9 @@ endobj
 /Parent 2 0 R
 >>
 endobj
-13 0 obj
+12 0 obj
 <<
-/Length 8983
+/Length 8934
 >>
 stream
 q
@@ -2555,8 +2547,8 @@ BT
 (2\056   y \075 \055\050x \053 5\051\050x \055 1\051) Tj
 T*
 ET
-0.85098 0.886275 0.909804 RG
-0.4 w
+0.5 0.53 0.56 RG
+0.7 w
 n
 388 558 m
 388 728 l
@@ -2725,8 +2717,8 @@ n
 388 728 m
 558 728 l
 S
-0.490196 0.54902 0.588235 RG
-0.9 w
+0.15 0.18 0.2 RG
+1.3 w
 n
 473 558 m
 473 728 l
@@ -2994,8 +2986,8 @@ BT
 (3\056   y \075 \0552\050x \053 3\051\050x \053 7\051     \050All on your own\051) Tj
 T*
 ET
-0.85098 0.886275 0.909804 RG
-0.4 w
+0.5 0.53 0.56 RG
+0.7 w
 n
 388 364 m
 388 534 l
@@ -3164,8 +3156,8 @@ n
 388 534 m
 558 534 l
 S
-0.490196 0.54902 0.588235 RG
-0.9 w
+0.15 0.18 0.2 RG
+1.3 w
 n
 473 364 m
 473 534 l
@@ -3455,7 +3447,6 @@ n
 236.452 407.5 m
 272.452 407.5 l
 S
-
 Q
 q
 0.0 0.0 612 792 re
@@ -3536,7 +3527,7 @@ Q
 
 endstream
 endobj
-14 0 obj
+13 0 obj
 <<
 /BaseFont /Helvetica
 /Encoding /WinAnsiEncoding
@@ -3545,7 +3536,7 @@ endobj
 /Type /Font
 >>
 endobj
-15 0 obj
+14 0 obj
 <<
 /BaseFont /Helvetica-Bold
 /Encoding /WinAnsiEncoding
@@ -3554,30 +3545,36 @@ endobj
 /Type /Font
 >>
 endobj
+15 0 obj
+<<
+/Producer (pypdf)
+/Title (4\0554 Notes Graphing from Intercept Form \055 Student)
+>>
+endobj
 xref
 0 16
 0000000000 65535 f 
 0000000015 00000 n 
-0000000118 00000 n 
-0000000190 00000 n 
-0000000239 00000 n 
-0000000460 00000 n 
-0000013904 00000 n 
-0000014011 00000 n 
-0000014123 00000 n 
-0000014370 00000 n 
-0000025126 00000 n 
-0000025234 00000 n 
-0000025347 00000 n 
-0000025596 00000 n 
-0000034632 00000 n 
-0000034740 00000 n 
+0000000064 00000 n 
+0000000136 00000 n 
+0000000357 00000 n 
+0000013776 00000 n 
+0000013883 00000 n 
+0000013995 00000 n 
+0000014241 00000 n 
+0000024948 00000 n 
+0000025055 00000 n 
+0000025168 00000 n 
+0000025417 00000 n 
+0000034404 00000 n 
+0000034512 00000 n 
+0000034625 00000 n 
 trailer
 <<
 /Size 16
-/Root 3 0 R
-/Info 1 0 R
+/Root 1 0 R
+/Info 15 0 R
 >>
 startxref
-34853
+34729
 %%EOF
